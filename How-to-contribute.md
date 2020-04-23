@@ -11,8 +11,9 @@ We are all human, we could make mistake! Specially for security issue ones! So i
 
 # Enhance the documentation
 
-# Help other people on Slack
-
+# Help other users on Slack
+If you want to share your exprience and knowledge with other users, please come to discuss with the them on our community [Slack](https://centreon.github.io/register-slack).
+ 
 # Get your hands dirty with code
 If you want to fix the bugs that we introduced in the code for testing your patience ;) or implement a new feature that suits your needs (and others' needs too), please do not hesitate to make a PR by following this [guide](https://github.com/centreon/centreon/blob/master/CONTRIBUTING.md#i-have-a-pull-request-to-submit)
  
