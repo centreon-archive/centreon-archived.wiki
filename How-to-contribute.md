@@ -10,6 +10,7 @@ If you have any feedback you would like to share with us about our products and 
 We are all human, we could make mistake! Specially for security issue ones! So if you think that you are facing with a security issue, please take a look at this [guide](https://github.com/centreon/centreon/blob/master/SECURITY.md)
 
 # Enhance the documentation
+We launched recently a new [documentation website](https://docs.centreon.com) powered by [Docusaurus](https://docusaurus.io/en/). Despite our vigilance, there could be broken links, missing information or obsolete or even erroneous information. So if you find any, please let us know or even suggest a correction with a PR by clicking directly on the "Edit" button (on the top of each page). 
 
 # Help other users on Slack
 If you want to share your exprience and knowledge with other users, please come to discuss with the them on our community [Slack](https://centreon.github.io/register-slack).
