@@ -18,7 +18,7 @@ Go to the page Administration  >  About and you should get the version of Centre
 # Centreon Poller
 
 ## Generate a coredump
-Sometime Centreon Engine or Broker may encounter some issue. This following procedure could provide some insights for further investigation if a segfault happens. Here is the way to enable coredumpctl : 
+Sometime Centreon Engine or Broker may encounter some issues. This following procedure could provide some insights for further investigation if a segfault happens. Here is the way to enable coredumpctl : 
 
 Step by step core dump activation : 
 - install gdb
