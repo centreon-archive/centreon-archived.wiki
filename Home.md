@@ -1,4 +1,5 @@
 # Welcome to Centreon!
+> This wiki is still under progress...
 
 This wiki is the main source of documentation for developers working with (or contributing to) the Centreon project. It's also helpful for any Centreon users who want to report issue, feedback or feature requests. 
 
