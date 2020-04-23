@@ -6,7 +6,7 @@ If this is your first time hearing about Centreon, we recommend starting with th
 
 ## Quick navigation
 1. [Getting started with Centreon](https://docs.centreon.com/current/en/getting-started/installation-first-steps.html)
-2. How to contribute ?
+2. [[How to contribute|How-to-contribute]]?
 3. [[Technical FAQ|Technical-FAQs]] : many technical questions
 
 ## Need help or interactive chat?
