@@ -23,13 +23,13 @@ Sometime Centreon Engine or Broker may encounter some issues. This following pro
 Step by step core dump activation : 
 - install gdb
 - inside /etc/systemd/system.conf uncomment: DumpCore=yes 
-- replace: DefaultLimitCORE= by : DefaultLimitCORE=Infinity
+- replace: DefaultLimitCORE= by : DefaultLimitCORE=infinity
 - add these lines in /etc/sysctl.conf  :
  ```
  kernel.core_pattern = |/usr/lib/systemd/systemd-coredump %p %u %g %s %t %e 
 fs.suid_dumpable=2
 ```
-- add LimitCORE=Infinity  in /usr/lib/systemd/system/cbd.service just after the lign User
+- add LimitCORE=infinity  in /usr/lib/systemd/system/cbd.service just after the lign User
 - reload the confs :
 ```
 sysctl -p 
