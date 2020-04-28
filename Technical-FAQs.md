@@ -29,7 +29,8 @@ Step by step core dump activation :
  kernel.core_pattern = |/usr/lib/systemd/systemd-coredump %p %u %g %s %t %e 
 fs.suid_dumpable=2
 ```
-- add LimitCORE=infinity  in /usr/lib/systemd/system/cbd.service just after the lign User
+- add LimitCORE=infinity  in /usr/lib/systemd/system/cbd.service just after the line User
+- add LimitCORE=infinity  in /usr/lib/systemd/system/centengine.service just after the line User
 - reload the confs :
 ```
 sysctl -p 
