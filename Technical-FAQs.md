@@ -5,6 +5,7 @@
 * [Get the version of Centreon Web in UI](#get-the-version-of-centreon-web-in-ui)
 ## Centreon Poller
 * [Generate a coredump](#generate-a-coredump)
+* [Generate more useful logs](#generate-more-useful-logs)
 
 ***
 
@@ -42,7 +43,15 @@ systemctl daemon-reexec
 2. access to a core dump:  `coredumpctl gdb id_of_coredump`
 3. get the backtrace: `bt`
 
-And can you add a file named /etc/centreon-broker/log-config.json containing this :
+The following command will store the last coredump of `/usr/bin/centengine` to a file named `filename.core`.
+
+```
+coredumpctl -o filename.core dump /usr/bin/centengine
+```
+
+## Generate more useful logs
+
+You can add a file named /etc/centreon-broker/log-config.json containing this :
 
 ```
 {
@@ -55,7 +64,7 @@ And can you add a file named /etc/centreon-broker/log-config.json containing thi
 }
 ```
 
-You have choice between several logger:
+You have choice between several loggers:
 * "core"
 * "module"
 * "sql"
@@ -75,7 +84,7 @@ For the level, from the higher level to the lower, you have:
 * "critical"
 * "off"
 
-Here is an example of a more complete log-config.json file:
+Here is more complete example of the log-config.json file:
 
 ```
 {
