@@ -42,7 +42,40 @@ systemctl daemon-reexec
 2. access to a core dump:  `coredumpctl gdb id_of_coredump`
 3. get the backtrace: `bt`
 
-And can you add a file named /etc/centreon-broker/log-config.json containing this : 
+And can you add a file named /etc/centreon-broker/log-config.json containing this :
+
+```
+{
+    "console": true,
+    "log_path": "/tmp",
+    "loggers": [
+        "name": "sql",
+        "level": "warning"
+    ]
+}
+```
+
+You have choice between several logger:
+* "core"
+* "module"
+* "sql"
+* "config"
+* "bbdo"
+* "tcp"
+* "tls"
+* "lua"
+* "perfdata"
+
+For the level, from the higher level to the lower, you have:
+* "trace"
+* "debug"
+* "info"
+* "warn"
+* "err"
+* "critical"
+* "off"
+
+Here is an example of a more complete log-config.json file:
 
 ```
 {
@@ -76,4 +109,5 @@ And can you add a file named /etc/centreon-broker/log-config.json containing thi
 	]
 }
 ```
+
 It will give us more data in journalctl and some other log files in /tmp.
