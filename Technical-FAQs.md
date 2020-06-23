@@ -1,122 +1,128 @@
 > Some technical questions about Centreon
 
 # Contents
+
 ## Centreon Web UI
+
 * [Get the version of Centreon Web in UI](#get-the-version-of-centreon-web-in-ui)
+
 ## Centreon Poller
-* [Generate a coredump](#generate-a-coredump)
-* [Generate more useful logs](#generate-more-useful-logs)
+
+* [Generate a core dump](#generate-a-core-dump)
+* [Generate more logs for Centreon Broker](#generate-more-logs-for-centreon-broker)
 
 ***
 
 # Centreon Web UI
 
 ## Get the version of Centreon Web in UI
+
 Go to the page Administration  >  About and you should get the version of Centreon Web UI and also the commit of the build
 
 ***
 
 # Centreon Poller
 
-## Generate a coredump
-Sometime Centreon Engine or Broker may encounter some issues. This following procedure could provide some insights for further investigation if a segfault happens. Here is the way to enable coredumpctl : 
+## Generate a core dump
 
-Step by step core dump activation : 
-- install gdb
-- inside /etc/systemd/system.conf uncomment: DumpCore=yes 
-- replace: DefaultLimitCORE= by : DefaultLimitCORE=infinity
-- add these lines in /etc/sysctl.conf  :
- ```
- kernel.core_pattern = |/usr/lib/systemd/systemd-coredump %p %u %g %s %t %e 
-fs.suid_dumpable=2
-```
-- add LimitCORE=infinity  in /usr/lib/systemd/system/cbd.service just after the line User
-- add LimitCORE=infinity  in /usr/lib/systemd/system/centengine.service just after the line User
-- reload the confs :
-```
-sysctl -p 
-systemctl daemon-reexec
-```
-- Retrieve back trace
+This following procedure describes how to configure coredumpctl to retrieve core dumps if a segfault happens.
 
-1.  list coredumps: `coredumpctl list`
-2. access to a core dump:  `coredumpctl gdb id_of_coredump`
-3. get the backtrace: `bt`
+### Activate core dump generation
 
-The following command will store the last coredump of `/usr/bin/centengine` to a file named `filename.core`.
+Before retrieving a core dump, you must configure the system for it to generate core dumps at segfault.
 
-```
-coredumpctl -o filename.core dump /usr/bin/centengine
-```
+1. Install gdb
+2. Uncomment "DumpCore=yes" in "/etc/systemd/system.conf"
+3. Replace "DefaultLimitCORE=" by "DefaultLimitCORE=infinity" in "/etc/systemd/system.conf"
+4. Add these lines in "/etc/sysctl.conf":
+   ```text
+   kernel.core_pattern = |/usr/lib/systemd/systemd-coredump %p %u %g %s %t %e 
+   fs.suid_dumpable=2
+   ```
+5. Add "LimitCORE=infinity" in "/usr/lib/systemd/system/cbd.service" just after the line "User"
+6. Add "LimitCORE=infinity"  in "/usr/lib/systemd/system/centengine.service" just after the line "User"
+7. Restart systemd to commit the changes:
+   ```shell
+   sysctl -p 
+   systemctl daemon-reexec
+   ```
 
-## Generate more useful logs
+### Retrieve a core dump
 
-You can add a file named /etc/centreon-broker/log-config.json containing this :
+After activating core dumps generation, you must wait for a segfault to occur. You will see them in the system's log "/var/log/messages".
 
-```
+1. List the core dumps:
+   ```shell
+   coredumpctl list
+   ```
+2. Retrieve the core dump
+   ```shell
+   coredumpctl -o <filename.core> dump /usr/sbin/centengine
+   ```
+
+This command will store the last coredump of `/usr/sbin/centengine` to a file named `filename.core`.
+
+You can do the same with `/usr/sbin/cbd`.
+
+## Generate more logs for Centreon Broker
+
+You can add a file named "/etc/centreon-broker/log-config.json" containing this:
+
+```json
 {
     "console": true,
     "log_path": "/tmp",
     "loggers": [
-        "name": "sql",
-        "level": "warning"
+        {
+            "name": "sql",
+            "level": "warn"
+        }
     ]
 }
 ```
 
 You have choice between several loggers:
-* "core"
-* "module"
-* "sql"
-* "config"
-* "bbdo"
-* "tcp"
-* "tls"
-* "lua"
-* "perfdata"
+
+* core
+* sql
+* bbdo
+* tcp
+* tls
+* lua
+* perfdata
+* bam
 
 For the level, from the higher level to the lower, you have:
-* "trace"
-* "debug"
-* "info"
-* "warn"
-* "err"
-* "critical"
-* "off"
+
+* trace
+* debug
+* info
+* warn
+* err
+* critical
+* off
 
 Here is more complete example of the log-config.json file:
 
-```
+```json
 {
-	"console": true,
-	"log_path": "/tmp",
-	"loggers": [
-		{
-			"name: "sql",
-			"lvl": "debug"
-		},
-		{
-			"name: "bbdo",
-			"lvl": "debug"
-		},
-		{
-			"name: "tcp",
-			"lvl": "debug"
-		},
-		{
-			"name: "tls",
-			"lvl": "debug"
-		},
-		{
-			"name": "perfdata",
-			"lvl": "debug"
-		},
-		{
-			"name": "lua",
-			"lvl": "debug"
-		}
-	]
+    "console": false,
+    "log_path": "/tmp",
+    "loggers": [
+        {
+            "name": "sql",
+            "level": "debug"
+        },
+        {
+            "name": "bbdo",
+            "level": "warn"
+        },
+        {
+            "name": "perfdata",
+            "level": "err"
+        }
+    ]
 }
 ```
 
-It will give us more data in journalctl and some other log files in /tmp.
+You will then find a log named after the Broker's name into the "/tmp" directory.
