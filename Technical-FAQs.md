@@ -81,6 +81,9 @@ You can add a file named "/etc/centreon-broker/log-config.json" containing this:
 }
 ```
 
+_Be careful_, if the **console** label is set to **true**, this also enables `cbmod` logs to be written on the console. This can make conflicts with
+`centengine`, because they both use the `stdout` stream. So unless you know what you are doing set **console** to **false**.
+
 You have choice between several loggers:
 
 * core
