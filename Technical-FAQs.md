@@ -70,7 +70,7 @@ You can add a file named "/etc/centreon-broker/log-config.json" containing this:
 
 ```json
 {
-    "console": true,
+    "console": false,
     "log_path": "/tmp",
     "loggers": [
         {
