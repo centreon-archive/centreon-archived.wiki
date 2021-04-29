@@ -66,6 +66,8 @@ You can do the same with `/usr/sbin/cbd`.
 
 ## Generate more logs for Centreon Broker
 
+Since centreon-broker 20.04, we have new logs, more accurate than our old logs. In centreon-broker 21.04, they are configurable directly in the WUI, but before you needed to configure a file, here is how to fill it.
+
 You can add a file named "/etc/centreon-broker/log-config.json" containing this:
 
 ```json
