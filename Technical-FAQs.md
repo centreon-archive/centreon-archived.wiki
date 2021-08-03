@@ -8,9 +8,9 @@
 
 ## Centreon Poller
 
-* [Generate a core dump](#generate-a-core-dump)
+* [Generate a core dump during a segfault](#generate-a-core-dump-during-a-segfault)
+* [Generate a core dump manually](#generate-a-coredump-manually)
 * [Generate more logs for Centreon Broker](#generate-more-logs-for-centreon-broker)
-
 ***
 
 # Centreon Web UI
@@ -23,7 +23,7 @@ Go to the page Administration  >  About and you should get the version of Centre
 
 # Centreon Poller
 
-## Generate a core dump
+## Generate a core dump during a segfault
 
 This following procedure describes how to configure coredumpctl to retrieve core dumps if a segfault happens.
 
@@ -64,7 +64,31 @@ This command will store the last coredump of `/usr/sbin/centengine` to a file na
 
 You can do the same with `/usr/sbin/cbd`.
 
+## Generate a coredump manually
+
+Sometimes, it can be interesting to generate a coredump manually. For example if centreon-engine looks blocked but not crashed.
+
+The procedure for that is to install gdb on the server:
+`yum install gdb`
+
+Then the generation is made in two steps:
+1. get the PID of the program you want a coredump ; here is an example with centengine:
+   ```shell
+   ps ax | grep centengine
+   2272 ?        Ssl   33:43 /usr/sbin/centengine /etc/centreon-engine/centengine.cfg
+   ```
+
+2. generate the coredump:
+   ```shell
+   gcore 2272
+   ```
+   where 2272 is the PID you get at the step 1.
+
+   In the current directory, you should find a new file `core.2272` that is the coredump.
+
 ## Generate more logs for Centreon Broker
+
+**Warning** All this section works for centreon-broker versions between 20.04 and 20.10. Since centreon-21.04, those new logs can be configured directly from the Centreon WUI.
 
 Since centreon-broker 20.04, we have new logs, more accurate than our old logs. In centreon-broker 21.04, they are configurable directly in the WUI, but before you needed to configure a file, here is how to fill it.
 
