@@ -32,6 +32,16 @@ This following procedure describes how to configure coredumpctl to retrieve core
 Before retrieving a core dump, you must configure the system for it to generate core dumps at segfault.
 
 1. Install gdb
+
+   #### for centos 7:
+   ```shell
+   yum install devtoolset-9-gdb
+   ln -s /opt/rh/devtoolset-9/root/usr/bin/{gdb,gcore,gdb-add-index,gstack,pstack} /usr/bin/
+   ```
+   #### for other distrib:
+   ```shell
+   yum install gdb
+   ```
 2. Uncomment "DumpCore=yes" in "/etc/systemd/system.conf"
 3. Replace "DefaultLimitCORE=" by "DefaultLimitCORE=infinity" in "/etc/systemd/system.conf"
 4. Add these lines in "/etc/sysctl.conf":
@@ -69,7 +79,16 @@ You can do the same with `/usr/sbin/cbd`.
 Sometimes, it can be interesting to generate a coredump manually. For example if centreon-engine looks blocked but not crashed.
 
 The procedure for that is to install gdb on the server:
-`yum install gdb`
+   
+   #### for centos 7:
+   ```shell
+   yum install devtoolset-9-gdb
+   ln -s /opt/rh/devtoolset-9/root/usr/bin/{gdb,gcore,gdb-add-index,gstack,pstack} /usr/bin/
+   ```
+   #### for other distrib:
+   ```shell
+   yum install gdb
+   ```
 
 Then the generation is made in two steps:
 1. get the PID of the program you want a coredump ; here is an example with centengine:
@@ -155,3 +174,4 @@ Here is more complete example of the log-config.json file:
 ```
 
 You will then find a log named after the Broker's name into the "/tmp" directory.
+***
