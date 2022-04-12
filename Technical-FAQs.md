@@ -36,7 +36,7 @@ Before retrieving a core dump, you must configure the system for it to generate 
    #### for centos 7:
    ```shell
    yum install devtoolset-9-gdb
-   source /opt/rh/devtoolset-9/enable
+   ln -s /opt/rh/devtoolset-9/root/usr/bin/{gdb,gcore,gdb-add-index,gstack,pstack} /usr/bin/
    ```
    #### for other distrib:
    ```shell
