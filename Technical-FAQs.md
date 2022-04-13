@@ -38,9 +38,13 @@ Before retrieving a core dump, you must configure the system for it to generate 
    yum install devtoolset-9-gdb
    ln -s /opt/rh/devtoolset-9/root/usr/bin/{gdb,gcore,gdb-add-index,gstack,pstack} /usr/bin/
    ```
-   #### for other distrib:
+   #### For others distributions, use your OS software manager, for examples:
    ```shell
    yum install gdb
+   ```
+   or
+   ```shell
+   apt install gdb
    ```
 2. Uncomment "DumpCore=yes" in "/etc/systemd/system.conf"
 3. Replace "DefaultLimitCORE=" by "DefaultLimitCORE=infinity" in "/etc/systemd/system.conf"
@@ -85,9 +89,13 @@ The procedure for that is to install gdb on the server:
    yum install devtoolset-9-gdb
    source /opt/rh/devtoolset-9/enable
    ```
-   #### for other distrib:
+   #### For others distributions, use your OS software manager, for examples:
    ```shell
    yum install gdb
+   ```
+   or
+   ```shell
+   apt install gdb
    ```
 
 Then the generation is made in two steps:
